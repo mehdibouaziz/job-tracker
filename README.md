@@ -1,6 +1,6 @@
 <h1 align="center">Job Tracker - V1</h1>
 
-<p align="center"> Full stack Job Board with Next & Node to track the progress of my job applications</p>
+<p align="center"> Full stack Job Board with Nest.js, React & Vite to track the progress of my job applications</p>
 
 
 ## 🧩 Features

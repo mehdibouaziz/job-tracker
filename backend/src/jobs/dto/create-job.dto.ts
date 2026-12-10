@@ -21,6 +21,7 @@ export class CreateJobDto {
     @IsIn(['hybrid', 'remote', 'onSite', 'n/a'])
     remote: string;
 
+    // todo: possible error to check
     @Prop()
     @Length(2) // language code i.e. EN, PL, FR
     language: string;

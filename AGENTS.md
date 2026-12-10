@@ -151,7 +151,7 @@ Be mindful of context window and token consumption.
 
 ### Files to Avoid Reading by Default
 
-Do not open, read, analyze or include the contents of these files unless explicitly required for the task:
+Do not open, read, analyze or include the contents of these files unless explicitly required for the task, this applies to the root folder, and both frontend and backend folders:
 
 - package-lock.json
 - pnpm-lock.yaml
@@ -159,6 +159,7 @@ Do not open, read, analyze or include the contents of these files unless explici
 - bun.lockb
 - bun.lock
 - node_modules/**
+- backend/client/**
 - dist/**
 - build/**
 - coverage/**

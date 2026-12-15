@@ -53,6 +53,7 @@ Never assume file paths or configurations without inspecting the project.
 - Do not move frontend build artifacts to a separate deployment directory.
 - Ensure frontend asset paths work when served through NestJS.
 - Do not modify the build configuration unless required.
+- You do not need to run the build command each time, only run it when asked in the prompt.
 
 ## 4. Backend Guidelines
 

@@ -5,7 +5,7 @@ import {
     SidebarGroup, SidebarGroupContent, SidebarGroupLabel,
     SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem,
 } from "@/components/ui/sidebar.tsx"
-import {ModeToggle} from "@/components/theme-provider/mode-toggle.tsx";
+import {ModeToggle} from "@/components/ui/theme/mode-toggle.tsx";
 import {Link} from "@tanstack/react-router";
 import {
     ChartNoAxesCombined,
@@ -87,7 +87,7 @@ export function AppSidebar() {
                     <SidebarGroupContent>
                         <SidebarMenu>
                             <SidebarMenuItem>
-                                <Link to={'/boards'}>
+                                <Link to={'/job-boards'}>
                                     <SidebarMenuButton>
                                         <NotebookTabs/>
                                         <span>Job Boards</span>

@@ -1,9 +1,9 @@
 import { createFileRoute } from '@tanstack/react-router'
 
-export const Route = createFileRoute('/boards')({
+export const Route = createFileRoute('/job-boards')({
   component: RouteComponent,
 })
 
 function RouteComponent() {
-  return <div>Boards</div>
+  return <div>Job Boards</div>
 }

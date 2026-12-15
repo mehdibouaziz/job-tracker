@@ -1,5 +1,5 @@
 import {Outlet, createRootRoute} from '@tanstack/react-router'
-import {ThemeProvider} from "@/components/theme-provider/theme-provider.tsx";
+import {ThemeProvider} from "@/providers/ThemeProvider.tsx";
 import {TooltipProvider} from "@/components/ui/tooltip";
 import {SidebarInset, SidebarProvider, SidebarTrigger} from "@/components/ui/sidebar.tsx";
 import {AppSidebar} from "@/components/sidebar/app-sidebar.tsx";

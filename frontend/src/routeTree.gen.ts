@@ -11,7 +11,8 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
-import { Route as BoardsRouteImport } from './routes/boards'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as JobBoardsRouteImport } from './routes/job-boards'
 import { Route as KanbanRouteImport } from './routes/kanban'
 import { Route as StatsRouteImport } from './routes/stats'
 
@@ -25,9 +26,14 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BoardsRoute = BoardsRouteImport.update({
-  id: '/boards',
-  path: '/boards',
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JobBoardsRoute = JobBoardsRouteImport.update({
+  id: '/job-boards',
+  path: '/job-boards',
   getParentRoute: () => rootRouteImport,
 } as any)
 const KanbanRoute = KanbanRouteImport.update({
@@ -44,14 +50,16 @@ const StatsRoute = StatsRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/boards': typeof BoardsRoute
+  '/dashboard': typeof DashboardRoute
+  '/job-boards': typeof JobBoardsRoute
   '/kanban': typeof KanbanRoute
   '/stats': typeof StatsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/boards': typeof BoardsRoute
+  '/dashboard': typeof DashboardRoute
+  '/job-boards': typeof JobBoardsRoute
   '/kanban': typeof KanbanRoute
   '/stats': typeof StatsRoute
 }
@@ -59,22 +67,32 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/boards': typeof BoardsRoute
+  '/dashboard': typeof DashboardRoute
+  '/job-boards': typeof JobBoardsRoute
   '/kanban': typeof KanbanRoute
   '/stats': typeof StatsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/boards' | '/kanban' | '/stats'
+  fullPaths:
+    '/' | '/about' | '/dashboard' | '/job-boards' | '/kanban' | '/stats'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/boards' | '/kanban' | '/stats'
-  id: '__root__' | '/' | '/about' | '/boards' | '/kanban' | '/stats'
+  to: '/' | '/about' | '/dashboard' | '/job-boards' | '/kanban' | '/stats'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/dashboard'
+    | '/job-boards'
+    | '/kanban'
+    | '/stats'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
-  BoardsRoute: typeof BoardsRoute
+  DashboardRoute: typeof DashboardRoute
+  JobBoardsRoute: typeof JobBoardsRoute
   KanbanRoute: typeof KanbanRoute
   StatsRoute: typeof StatsRoute
 }
@@ -95,11 +113,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/boards': {
-      id: '/boards'
-      path: '/boards'
-      fullPath: '/boards'
-      preLoaderRoute: typeof BoardsRouteImport
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/job-boards': {
+      id: '/job-boards'
+      path: '/job-boards'
+      fullPath: '/job-boards'
+      preLoaderRoute: typeof JobBoardsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/kanban': {
@@ -122,7 +147,8 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
-  BoardsRoute: BoardsRoute,
+  DashboardRoute: DashboardRoute,
+  JobBoardsRoute: JobBoardsRoute,
   KanbanRoute: KanbanRoute,
   StatsRoute: StatsRoute,
 }

@@ -1,6 +1,8 @@
 import {createFileRoute} from '@tanstack/react-router'
 import {jobsQueryOptions} from "@/features/jobs/queries/jobs.queries.ts";
 import {useQuery} from "@tanstack/react-query";
+import {JobsTable} from "@/features/jobs/components/JobsTable.tsx";
+import {columns} from "@/features/jobs/components/jobs-columns.tsx";
 
 export const Route = createFileRoute('/dashboard')({
     component: RouteComponent,
@@ -13,13 +15,8 @@ function RouteComponent() {
   if(isError) {return <div>Something went wrong...</div>}
 
   return (
-      <div>
-        <h1>Home Page</h1>
-        <ul>
-          {data.map(job => (
-              <li key={job._id}>{`${job.position} at ${job.company}`}</li>
-          ))}
-        </ul>
+      <div className="p-4 pt-12">
+        <JobsTable data={data} columns={columns} />
       </div>
   )
 }

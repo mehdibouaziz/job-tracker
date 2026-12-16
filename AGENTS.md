@@ -6,10 +6,12 @@
 
 This project is a full-stack TypeScript application consisting of:
 
-- **Frontend:** React + Vite
+- **Frontend:** React + Vite + shadcn/ui
 - **Backend:** NestJS
 - **Database:** MongoDB
 - **Architecture:** Monolithic deployment. The NestJS backend serves the compiled React frontend.
+
+The frontend and backend folders might have their own AGENT.md files at their root. If they do, use them in addition to this one.
 
 ### Important Architecture Rules
 
@@ -38,6 +40,7 @@ Never assume file paths or configurations without inspecting the project.
 ### React + Vite
 
 - Use functional React components and hooks.
+- Use shadcn/ui components.
 - Prefer TypeScript.
 - Keep components modular and reusable.
 - Separate UI components from business logic where appropriate.

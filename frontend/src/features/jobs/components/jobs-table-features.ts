@@ -1,6 +1,7 @@
 import {
     globalFilteringFeature,
     columnFilteringFeature,
+    columnSizingFeature,
     columnVisibilityFeature,
     createFilteredRowModel,
     createPaginatedRowModel,
@@ -17,6 +18,7 @@ import {
 export const jobsTableFeatures = tableFeatures({
     columnFilteringFeature,
     globalFilteringFeature,
+    columnSizingFeature,
     columnVisibilityFeature,
     rowSortingFeature,
     rowPaginationFeature,

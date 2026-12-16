@@ -47,7 +47,8 @@ export function JobsTable<TData extends RowData>({
                         onChange={(e) => table.setGlobalFilter(e.target.value)}
                         className="h-9 rounded-lg bg-background pl-4 pr-9 shadow-xs"
                     />
-                    <Search className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+                    <Search
+                        className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"/>
                 </div>
             </div>
             <div className="overflow-hidden rounded-md border">
@@ -59,19 +60,14 @@ export function JobsTable<TData extends RowData>({
                                 className="bg-primary hover:bg-primary"
                             >
                                 {headerGroup.headers.map((header) => {
-                                    const size = header.column.columnDef.size
                                     return (
                                         <TableHead
                                             key={header.id}
                                             className="text-primary-foreground"
-                                            style={
-                                                size !== undefined
-                                                    ? { width: size, minWidth: size }
-                                                    : undefined
-                                            }
+                                            style={{width: header.getSize()}}
                                         >
                                             {header.isPlaceholder ? null : (
-                                                <table.FlexRender header={header} />
+                                                <table.FlexRender header={header}/>
                                             )}
                                         </TableHead>
                                     )
@@ -87,8 +83,13 @@ export function JobsTable<TData extends RowData>({
                                     data-state={row.getIsSelected() && "selected"}
                                 >
                                     {row.getVisibleCells().map((cell) => (
-                                        <TableCell key={cell.id}>
-                                            <table.FlexRender cell={cell} />
+                                        <TableCell
+                                            key={cell.id}
+                                            style={{
+                                                width: cell.column.getSize(),
+                                            }}
+                                        >
+                                            <table.FlexRender cell={cell}/>
                                         </TableCell>
                                     ))}
                                 </TableRow>

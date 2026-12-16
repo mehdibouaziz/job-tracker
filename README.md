@@ -12,9 +12,15 @@
 ## 🚧 To-Do's
 
 -[x] FE: Tanstack/React Router
--[ ] FE: Tanstack/React Query
--[ ] BE: Jobs CRUD
+-[x] FE: Tanstack/React Query
+-[x] BE: Jobs CRUD
 -[ ] FE: Main dashboard
+  - [ ] column filtering
+  - [ ] chips
+  - [ ] add new job
+  - [ ] modal for details or action buttons
+  - [ ] change status
+  - [ ] insert real data
 -[ ] BE: Auth
 -[ ] FE: Auth
 -[ ] FE/BE: Kanban

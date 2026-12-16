@@ -16,7 +16,7 @@ export const columns = columnHelper.columns([
             if (Number.isNaN(date.getTime())) return value;
             return `${date.toLocaleDateString()}`;
         },
-        size: 120,
+        size: 80,
     }),
     columnHelper.accessor('link', {
         header: "Link",
@@ -25,31 +25,33 @@ export const columns = columnHelper.columns([
             if (!value) return "";
             return <a href={value} target="_blank">↗</a>
         },
-        size: 50,
+        size: 40,
     }),
     columnHelper.accessor('company', {
         header: "Company",
+        size: 150,
     }),
     columnHelper.accessor('position', {
         header: "Position",
+        size: 250,
     }),
     columnHelper.accessor('remote', {
         header: "Remote",
-        size: 100,
+        size: 60,
     }),
     columnHelper.accessor('language', {
         header: "Language",
-        size: 100,
+        size: 60,
     }),
     columnHelper.accessor('status', {
         header: "Status",
         cell: ({getValue}) => <JobStatusChip status={getValue()} />,
-        size: 100,
+        size: 60,
     }),
     columnHelper.accessor('applied', {
         header: "Applied on",
         cell: ({getValue}) => (getValue() ? "Yes" : "No"),
-        size: 120,
+        size: 80,
     }),
     columnHelper.accessor('salary', {
         header: "Salary",
@@ -60,9 +62,10 @@ export const columns = columnHelper.columns([
                 ? `${salary.amount} ${salary.currency}`
                 : salary.currency;
         },
-        size: 120,
+        size: 80,
     }),
     columnHelper.accessor('comment', {
         header: "Comment",
+        size: 200,
     }),
 ])
